@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ReliefLink - Donation Platform</title>
+
+  <!-- =======================
+       BASIC STYLES
+       ======================= -->
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f4f5fb;
+      color: #222;
+    }
+
+    .app-container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ---------- SIDEBAR ---------- */
+    .sidebar {
+      width: 260px;
+      background: #1f2933;
+      color: #f9fafb;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-title {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .sidebar-subtitle {
+      font-size: 0.85rem;
+      color: #9ca3af;
+      margin-bottom: 10px;
+    }
+
+    .role-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .role-label input {
+      accent-color: #22c55e;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    /* ---------- MAIN AREA ---------- */
+    .main {
+      flex: 1;
+      padding: 24px 32px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      margin: 18px 0 8px;
+    }
+
+    .muted {
+      font-size: 0.9rem;
+      color: #6b7280;
+      margin-bottom: 14px;
+    }
+
+    /* ---------- FORMS ---------- */
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+      margin-bottom: 16px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 140px;
+    }
+
+    label {
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+      color: #374151;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    input[type="password"],
+    select {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+      outline: none;
+      background: #f9fafb;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    select:focus {
+      border-color: #3b82f6;
+      background: #ffffff;
+    }
+
+    .btn {
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: #22c55e;
+      color: #ffffff;
+      font-weight: 600;
+      transition: transform 0.05s ease, box-shadow 0.05s ease, background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      background: #16a34a;
+      box-shadow: 0 2px 6px rgba(34, 197, 94, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    /* ---------- TABLES ---------- */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    thead {
+      background: #e5e7eb;
+    }
+
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f9fafb;
+    }
+
+    .pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: #eef2ff;
+      color: #4f46e5;
+    }
+
+    .empty-state {
+      font-size: 0.9rem;
+      color: #6b7280;
+      padding: 8px 0;
+    }
+
+    .tagline {
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
+    /* ---------- AUTH SCREEN ---------- */
+    .auth-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at top left, #bfdbfe, #f4f5fb);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 22px 22px 18px;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18);
+    }
+
+    .auth-header {
+      margin-bottom: 14px;
+    }
+
+    .auth-header h1 {
+      font-size: 1.6rem;
+      margin-bottom: 4px;
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      margin-top: 6px;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .auth-tab.active {
+      background: #3b82f6;
+      color: #ffffff;
+      border-color: #2563eb;
+      font-weight: 600;
+    }
+
+    .auth-footer-text {
+      margin-top: 8px;
+      font-size: 0.75rem;
+      color: #9ca3af;
+      text-align: center;
+    }
+
+    .auth-message {
+      margin-top: 8px;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 768px) {
+      .app-container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .sidebar-footer {
+        width: 100%;
+        margin-top: 12px;
+      }
+    }
+  </style>
+
+  <!-- React & Babel via CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root">
+    <!-- fallback text in case React fails -->
+    <p style="padding:16px;font-family:sans-serif;">Loading ReliefLink…</p>
+  </div>
+
+  <!-- React app using JSX; Babel will transpile it in the browser -->
+  <script type="text/babel" data-presets="env,react">
+    const { useState, useEffect } = React;
+
+    const loadFromStorage = (key, fallback) => {
+      try {
+        const data = localStorage.getItem(key);
+        return data ? JSON.parse(data) : fallback;
+      } catch {
+        return fallback;
+      }
+    };
+
+    const saveToStorage = (key, value) => {
+      localStorage.setItem(key, JSON.stringify(value));
+    };
+
+    /* ===============================
+       AUTH SCREEN
+       =============================== */
+    function AuthScreen({ users, onLogin, onRegister }) {
+      const [mode, setMode] = useState("login"); // "login" | "register"
+      const [name, setName] = useState("");
+      const [email, setEmail] = useState("");
+      const [password, setPassword] = useState("");
+      const [role, setRole] = useState("Donor");
+      const [message, setMessage] = useState(null);
+
+      const resetMessages = () => setMessage(null);
+
+      const handleLogin = (e) => {
+        e.preventDefault();
+        resetMessages();
+
+        if (!email || !password) {
+          setMessage({ type: "warn", text: "Please enter email and password." });
+          return;
+        }
+
+        const existing = users.find(
+          (u) => u.email.toLowerCase() === email.toLowerCase() && u.password === password
+        );
+
+        if (!existing) {
+          setMessage({ type: "warn", text: "Invalid email or password." });
+          return;
+        }
+
+        onLogin(existing);
+      };
+
+      const handleRegister = (e) => {
+        e.preventDefault();
+        resetMessages();
+
+        if (!name || !email || !password || !role) {
+          setMessage({ type: "warn", text: "Please fill in all fields." });
+          return;
+        }
+
+        const existing = users.find(
+          (u) => u.email.toLowerCase() === email.toLowerCase()
+        );
+        if (existing) {
+          setMessage({ type: "warn", text: "This email is already registered. Please log in." });
+          return;
+        }
+
+        const newUser = {
+          id: `u-${Date.now()}-${Math.random()}`,
+          name,
+          email,
+          password, // NOTE: for demo only. In real apps, never store plain passwords.
+          role,
+        };
+
+        onRegister(newUser);
+        onLogin(newUser);
+      };
+
+      return (
+        <div>
+          <div className="auth-tabs">
+            <button
+              type="button"
+              className={"auth-tab" + (mode === "login" ? " active" : "")}
+              onClick={() => {
+                setMode("login");
+                setMessage(null);
+              }}
+            >
+              Log In
+            </button>
+            <button
+              type="button"
+              className={"auth-tab" + (mode === "register" ? " active" : "")}
+              onClick={() => {
+                setMode("register");
+                setMessage(null);
+              }}
+            >
+              Register
+            </button>
+          </div>
+
+          <form onSubmit={mode === "login" ? handleLogin : handleRegister}>
+            {mode === "register" && (
+              <div className="form-group" style={{ marginBottom: "10px" }}>
+                <label>Full Name</label>
+                <input
+                  type="text"
+                  value={name}
+                  placeholder="e.g. Ananya Sharma"
+                  onChange={(e) => setName(e.target.value)}
+                />
+              </div>
+            )}
+
+            <div className="form-group" style={{ marginBottom: "10px" }}>
+              <label>Email</label>
+              <input
+                type="email"
+                value={email}
+                placeholder="you@example.com"
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </div>
+
+            <div className="form-group" style={{ marginBottom: "10px" }}>
+              <label>Password</label>
+              <input
+                type="password"
+                value={password}
+                placeholder="••••••••"
+                onChange={(e) => setPassword(e.target.value)}
+              />
+            </div>
+
+            {mode === "register" && (
+              <div className="form-group" style={{ marginBottom: "10px" }}>
+                <label>Select Role</label>
+                <select value={role} onChange={(e) => setRole(e.target.value)}>
+                  <option value="Donor">Donor</option>
+                  <option value="Recipient">Recipient</option>
+                  <option value="Logistics">Logistics</option>
+                  <option value="Admin">Admin</option>
+                </select>
+              </div>
+            )}
+
+            <button className="btn" type="submit" style={{ width: "100%", justifyContent: "center", marginTop: "4px" }}>
+              {mode === "login" ? "Log In" : "Create Account"}
+            </button>
+
+            {message && (
+              <p
+                className="auth-message"
+                style={{
+                  color: message.type === "warn" ? "#eab308" : "#16a34a",
+                }}
+              >
+                {message.text}
+              </p>
+            )}
+
+            <p className="auth-footer-text">
+              Demo only – data is stored locally in your browser.
+            </p>
+          </form>
+        </div>
+      );
+    }
+
+    /* ===============================
+       DASHBOARDS
+       =============================== */
+
+    function AdminDashboard({ donations, requests, logistics }) {
+      return (
+        <div>
+          <h1>📊 Admin Dashboard</h1>
+          <p className="muted">
+            Monitor donation drives, requests, and logistics partners in real time.
+          </p>
+
+          <div className="card">
+            <h2>Active Donations</h2>
+            {donations.length === 0 ? (
+              <p className="empty-state">No donations yet.</p>
+            ) : (
+              <table>
+                <thead>
+                  <tr>
+                    <th>Donor</th>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Drive</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {donations.map((d) => (
+                    <tr key={d.id}>
+                      <td>{d.donor}</td>
+                      <td>{d.item}</td>
+                      <td>{d.quantity}</td>
+                      <td>{d.drive}</td>
+                      <td>{d.location}</td>
+                      <td><span className="pill">{d.status}</span></td>
+                      <td>{new Date(d.timestamp).toLocaleString()}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+
+          <div className="card">
+            <h2>Active Requests</h2>
+            {requests.length === 0 ? (
+              <p className="empty-state">No requests yet.</p>
+            ) : (
+              <table>
+                <thead>
+                  <tr>
+                    <th>Recipient</th>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {requests.map((r) => (
+                    <tr key={r.id}>
+                      <td>{r.recipient}</td>
+                      <td>{r.item}</td>
+                      <td>{r.quantity}</td>
+                      <td>{r.location}</td>
+                      <td><span className="pill">{r.status}</span></td>
+                      <td>{new Date(r.timestamp).toLocaleString()}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+
+          <div className="card">
+            <h2>Logistics Partners</h2>
+            {logistics.length === 0 ? (
+              <p className="empty-state">No logistics partners registered.</p>
+            ) : (
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Vehicle</th>
+                    <th>Capacity</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {logistics.map((l) => (
+                    <tr key={l.id}>
+                      <td>{l.name}</td>
+                      <td>{l.vehicle}</td>
+                      <td>{l.capacity}</td>
+                      <td><span className="pill">{l.status}</span></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    function DonorDashboard({ donations, onAddDonation }) {
+      const [name, setName] = useState("");
+      const [item, setItem] = useState("");
+      const [qty, setQty] = useState(1);
+      const [drive, setDrive] = useState("");
+      const [location, setLocation] = useState("");
+      const [message, setMessage] = useState(null);
+
+      const myDonations = donations.filter((d) => d.donor === name && name !== "");
+
+      const handleSubmit = () => {
+        if (!name || !item || !drive || !location) {
+          setMessage({ type: "warn", text: "Please fill in all details." });
+          return;
+        }
+        onAddDonation({ donor: name, item, quantity: qty, drive, location });
+        setMessage({ type: "ok", text: "Donation submitted successfully!" });
+        setItem("");
+        setQty(1);
+        setDrive("");
+        setLocation("");
+      };
+
+      return (
+        <div>
+          <h1>🤝 Donor Dashboard</h1>
+          <p className="muted">
+            List items for donation and track what you have contributed.
+          </p>
+
+          <div className="card">
+            <h2>New Donation</h2>
+            <div className="form-row">
+              <div className="form-group">
+                <label>Your Name</label>
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="e.g. Ananya"
+                />
+              </div>
+              <div className="form-group">
+                <label>Item to Donate</label>
+                <input
+                  type="text"
+                  value={item}
+                  onChange={(e) => setItem(e.target.value)}
+                  placeholder="Rice, blankets, clothes..."
+                />
+              </div>
+            </div>
+
+            <div className="form-row">
+              <div className="form-group">
+                <label>Quantity</label>
+                <input
+                  type="number"
+                  min="1"
+                  value={qty}
+                  onChange={(e) => setQty(Number(e.target.value) || 1)}
+                />
+              </div>
+              <div className="form-group">
+                <label>Donation Drive</label>
+                <input
+                  type="text"
+                  value={drive}
+                  onChange={(e) => setDrive(e.target.value)}
+                  placeholder="Kerala Flood Relief"
+                />
+              </div>
+              <div className="form-group">
+                <label>Pickup Location</label>
+                <input
+                  type="text"
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  placeholder="Area / City"
+                />
+              </div>
+            </div>
+
+            <button className="btn" onClick={handleSubmit}>
+              <span>Donate Now</span> <span>✅</span>
+            </button>
+
+            {message && (
+              <p
+                style={{
+                  marginTop: "10px",
+                  fontSize: "0.85rem",
+                  color: message.type === "ok" ? "#16a34a" : "#eab308",
+                }}
+              >
+                {message.text}
+              </p>
+            )}
+          </div>
+
+          <div className="card">
+            <h2>My Donations</h2>
+            {name === "" ? (
+              <p className="empty-state">Enter your name above to see your donations.</p>
+            ) : myDonations.length === 0 ? (
+              <p className="empty-state">No donations recorded for you yet.</p>
+            ) : (
+              <table>
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Drive</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {myDonations.map((d) => (
+                    <tr key={d.id}>
+                      <td>{d.item}</td>
+                      <td>{d.quantity}</td>
+                      <td>{d.drive}</td>
+                      <td>{d.location}</td>
+                      <td><span className="pill">{d.status}</span></td>
+                      <td>{new Date(d.timestamp).toLocaleString()}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    function RecipientDashboard({ requests, onAddRequest }) {
+      const [name, setName] = useState("");
+      const [item, setItem] = useState("");
+      const [qty, setQty] = useState(1);
+      const [location, setLocation] = useState("");
+      const [message, setMessage] = useState(null);
+
+      const myRequests = requests.filter((r) => r.recipient === name && name !== "");
+
+      const handleSubmit = () => {
+        if (!name || !item || !location) {
+          setMessage({ type: "warn", text: "Please fill in all details." });
+          return;
+        }
+        onAddRequest({ recipient: name, item, quantity: qty, location });
+        setMessage({ type: "ok", text: "Request submitted successfully!" });
+        setItem("");
+        setQty(1);
+        setLocation("");
+      };
+
+      return (
+        <div>
+          <h1>🙌 Recipient Dashboard</h1>
+          <p className="muted">
+            Request necessary items and track the status of your requests.
+          </p>
+
+          <div className="card">
+            <h2>New Request</h2>
+            <div className="form-row">
+              <div className="form-group">
+                <label>Your Name</label>
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="e.g. Rohan"
+                />
+              </div>
+              <div className="form-group">
+                <label>Item Needed</label>
+                <input
+                  type="text"
+                  value={item}
+                  onChange={(e) => setItem(e.target.value)}
+                  placeholder="Food kits, clothes..."
+                />
+              </div>
+            </div>
+
+            <div className="form-row">
+              <div className="form-group">
+                <label>Quantity Needed</label>
+                <input
+                  type="number"
+                  min="1"
+                  value={qty}
+                  onChange={(e) => setQty(Number(e.target.value) || 1)}
+                />
+              </div>
+              <div className="form-group">
+                <label>Delivery Location</label>
+                <input
+                  type="text"
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  placeholder="Area / City"
+                />
+              </div>
+            </div>
+
+            <button className="btn" onClick={handleSubmit}>
+              <span>Request Item</span> <span>📩</span>
+            </button>
+
+            {message && (
+              <p
+                style={{
+                  marginTop: "10px",
+                  fontSize: "0.85rem",
+                  color: message.type === "ok" ? "#16a34a" : "#eab308",
+                }}
+              >
+                {message.text}
+              </p>
+            )}
+          </div>
+
+          <div className="card">
+            <h2>My Requests</h2>
+            {name === "" ? (
+              <p className="empty-state">Enter your name above to see your requests.</p>
+            ) : myRequests.length === 0 ? (
+              <p className="empty-state">No requests recorded for you yet.</p>
+            ) : (
+              <table>
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {myRequests.map((r) => (
+                    <tr key={r.id}>
+                      <td>{r.item}</td>
+                      <td>{r.quantity}</td>
+                      <td>{r.location}</td>
+                      <td><span className="pill">{r.status}</span></td>
+                      <td>{new Date(r.timestamp).toLocaleString()}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    function LogisticsDashboard({ donations, logistics, onAddLogistics }) {
+      const [name, setName] = useState("");
+      const [vehicle, setVehicle] = useState("");
+      const [capacity, setCapacity] = useState(1);
+      const [message, setMessage] = useState(null);
+
+      const handleSubmit = () => {
+        if (!name || !vehicle) {
+          setMessage({ type: "warn", text: "Please enter all details." });
+          return;
+        }
+        onAddLogistics({ name, vehicle, capacity });
+        setMessage({ type: "ok", text: "Logistics partner registered successfully!" });
+        setVehicle("");
+        setCapacity(1);
+      };
+
+      return (
+        <div>
+          <h1>🚚 Logistics Dashboard</h1>
+          <p className="muted">
+            Register vehicles and view active deliveries from donors.
+          </p>
+
+          <div className="card">
+            <h2>Register Vehicle</h2>
+            <div className="form-row">
+              <div className="form-group">
+                <label>Partner / Driver Name</label>
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="e.g. FastRelief Transport"
+                />
+              </div>
+              <div className="form-group">
+                <label>Vehicle Type / Number</label>
+                <input
+                  type="text"
+                  value={vehicle}
+                  onChange={(e) => setVehicle(e.target.value)}
+                  placeholder="Van KA-01-1234"
+                />
+              </div>
+              <div className="form-group">
+                <label>Vehicle Capacity (items)</label>
+                <input
+                  type="number"
+                  min="1"
+                  value={capacity}
+                  onChange={(e) => setCapacity(Number(e.target.value) || 1)}
+                />
+              </div>
+            </div>
+
+            <button className="btn" onClick={handleSubmit}>
+              <span>Register Vehicle</span> <span>📝</span>
+            </button>
+
+            {message && (
+              <p
+                style={{
+                  marginTop: "10px",
+                  fontSize: "0.85rem",
+                  color: message.type === "ok" ? "#16a34a" : "#eab308",
+                }}
+              >
+                {message.text}
+              </p>
+            )}
+          </div>
+
+          <div className="card">
+            <h2>Active Deliveries</h2>
+            {donations.length === 0 ? (
+              <p className="empty-state">No active deliveries yet.</p>
+            ) : (
+              <table>
+                <thead>
+                  <tr>
+                    <th>Donor</th>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Pickup Location</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {donations.map((d) => (
+                    <tr key={d.id}>
+                      <td>{d.donor}</td>
+                      <td>{d.item}</td>
+                      <td>{d.quantity}</td>
+                      <td>{d.location}</td>
+                      <td><span className="pill">{d.status}</span></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+
+          <div className="card">
+            <h2>Registered Logistics Partners</h2>
+            {logistics.length === 0 ? (
+              <p className="empty-state">No partners registered yet.</p>
+            ) : (
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Vehicle</th>
+                    <th>Capacity</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {logistics.map((l) => (
+                    <tr key={l.id}>
+                      <td>{l.name}</td>
+                      <td>{l.vehicle}</td>
+                      <td>{l.capacity}</td>
+                      <td><span className="pill">{l.status}</span></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    /* ===============================
+       ROOT APP
+       =============================== */
+
+    function App() {
+      // Load any existing logged-in user first
+      const initialUser = loadFromStorage("currentUser", null);
+
+      const [currentUser, setCurrentUser] = useState(initialUser);
+      const [users, setUsers] = useState(() => loadFromStorage("users", []));
+      const [role, setRole] = useState(initialUser?.role || "Admin");
+
+      const [donations, setDonations] = useState(() => loadFromStorage("donations", []));
+      const [requests, setRequests] = useState(() => loadFromStorage("requests", []));
+      const [logistics, setLogistics] = useState(() => loadFromStorage("logistics", []));
+
+      useEffect(() => saveToStorage("donations", donations), [donations]);
+      useEffect(() => saveToStorage("requests", requests), [requests]);
+      useEffect(() => saveToStorage("logistics", logistics), [logistics]);
+      useEffect(() => saveToStorage("users", users), [users]);
+      useEffect(() => saveToStorage("currentUser", currentUser), [currentUser]);
+
+      const addDonation = ({ donor, item, quantity, drive, location }) => {
+        setDonations(prev => [
+          ...prev,
+          {
+            id: `d-${Date.now()}-${Math.random()}`,
+            donor,
+            item,
+            quantity,
+            drive,
+            location,
+            status: "Pending Pickup",
+            timestamp: new Date().toISOString(),
+          },
+        ]);
+      };
+
+      const addRequest = ({ recipient, item, quantity, location }) => {
+        setRequests(prev => [
+          ...prev,
+          {
+            id: `r-${Date.now()}-${Math.random()}`,
+            recipient,
+            item,
+            quantity,
+            location,
+            status: "Pending",
+            timestamp: new Date().toISOString(),
+          },
+        ]);
+      };
+
+      const addLogistics = ({ name, vehicle, capacity }) => {
+        setLogistics(prev => [
+          ...prev,
+          {
+            id: `l-${Date.now()}-${Math.random()}`,
+            name,
+            vehicle,
+            capacity,
+            status: "Available",
+          },
+        ]);
+      };
+
+      const handleLogin = (user) => {
+        setCurrentUser(user);
+        setRole(user.role || "Admin");
+      };
+
+      const handleRegister = (user) => {
+        setUsers(prev => [...prev, user]);
+      };
+
+      const handleLogout = () => {
+        setCurrentUser(null);
+        setRole("Admin");
+      };
+
+      // If not logged in, show auth screen
+      if (!currentUser) {
+        return (
+          <div className="auth-wrapper">
+            <div className="auth-card">
+              <div className="auth-header">
+                <h1>🌍 ReliefLink</h1>
+                <p className="muted" style={{ marginBottom: 0 }}>
+                  Donating necessary items to people in need.
+                </p>
+              </div>
+              <AuthScreen users={users} onLogin={handleLogin} onRegister={handleRegister} />
+            </div>
+          </div>
+        );
+      }
+
+      let dashboard = null;
+      if (role === "Admin") {
+        dashboard = (
+          <AdminDashboard
+            donations={donations}
+            requests={requests}
+            logistics={logistics}
+          />
+        );
+      } else if (role === "Donor") {
+        dashboard = <DonorDashboard donations={donations} onAddDonation={addDonation} />;
+      } else if (role === "Recipient") {
+        dashboard = <RecipientDashboard requests={requests} onAddRequest={addRequest} />;
+      } else if (role === "Logistics") {
+        dashboard = (
+          <LogisticsDashboard
+            donations={donations}
+            logistics={logistics}
+            onAddLogistics={addLogistics}
+          />
+        );
+      }
+
+      return (
+        <div className="app-container">
+          <aside className="sidebar">
+            <div>
+              <div className="sidebar-title">🌍 ReliefLink</div>
+              <div className="sidebar-subtitle">
+                Donating necessary items to people in need.
+              </div>
+
+              <div style={{ fontSize: "0.8rem", color: "#9ca3af", marginBottom: "10px" }}>
+                Signed in as <strong>{currentUser.name}</strong> ({currentUser.role})
+              </div>
+
+              <p style={{ fontSize: "0.9rem", marginBottom: "10px" }}>
+                Select your role:
+              </p>
+
+              {["Admin", "Donor", "Recipient", "Logistics"].map((r) => (
+                <label key={r} className="role-label">
+                  <input
+                    type="radio"
+                    name="role"
+                    value={r}
+                    checked={role === r}
+                    onChange={() => setRole(r)}
+                  />
+                  {r}
+                </label>
+              ))}
+            </div>
+
+            <div className="sidebar-footer">
+              <span className="tagline">
+                Designed for emergencies and everyday kindness.
+              </span>
+              <div style={{ marginTop: "10px" }}>
+                <button
+                  className="btn"
+                  style={{ padding: "6px 12px", fontSize: "0.8rem" }}
+                  onClick={handleLogout}
+                >
+                  Log out
+                </button>
+              </div>
+            </div>
+          </aside>
+
+          <main className="main">{dashboard}</main>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
